@@ -41,7 +41,7 @@
         </div>
         <div class="mx-auto flex max-w-7xl items-center gap-2 px-4 pb-2.5">
             @if (count($socials))
-                <span class="text-[10px] font-bold uppercase tracking-widest text-stone-500">Redes:</span>
+                <span class="hidden text-[10px] font-bold uppercase tracking-widest text-stone-500 min-[400px]:inline">Redes:</span>
             @endif
             @foreach ($socials as $s)
                 <a href="{{ $s['href'] }}" target="_blank" rel="noreferrer" aria-label="{{ $s['label'] }}"
@@ -51,7 +51,7 @@
             @endforeach
             <div class="ml-auto flex gap-2">
                 <button @click="shareStore(@js($store['name']))" class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-stone-200 px-3 text-[10px] font-bold uppercase tracking-wider dark:border-stone-700">
-                    <x-lucide-share-2 class="size-[13px]" /> Compartir
+                    <x-lucide-share-2 class="size-[13px]" /> <span class="hidden min-[360px]:inline">Compartir</span>
                 </button>
                 <a href="#resenas" class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-300">
                     <x-lucide-star class="size-[13px] fill-current" /> Reseñas
@@ -67,7 +67,7 @@
         @else
             <div class="absolute inset-0 opacity-60" style="background: radial-gradient(circle at 80% 0%, var(--brand) 0%, transparent 45%), radial-gradient(circle at 0% 100%, #44403c 0%, transparent 50%)"></div>
         @endif
-        <div class="relative mx-auto max-w-7xl px-4 pb-6 pt-10 sm:pt-14">
+        <div class="relative mx-auto max-w-7xl px-4 pb-6 pt-8 sm:pt-14">
             <div class="flex flex-wrap gap-2">
                 @if ($store['heroBadge'])
                     <span class="rounded-full border border-white/30 bg-white/5 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em]">{{ $store['heroBadge'] }}</span>
@@ -76,7 +76,7 @@
                     <span class="rounded-full bg-brand px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-ink">{{ $store['heroTag'] }}</span>
                 @endif
             </div>
-            <h1 class="mt-5 font-display text-4xl uppercase leading-[0.95] sm:text-6xl">
+            <h1 class="mt-5 break-words font-display text-[2rem] uppercase leading-[0.95] min-[400px]:text-4xl sm:text-5xl lg:text-6xl">
                 @foreach (preg_split("/\r?\n/", (string) $store['heroTitle']) as $line)
                     <span class="block">{{ $line }}</span>
                 @endforeach
@@ -85,7 +85,7 @@
                 <p class="mt-4 max-w-xl text-sm text-white/75 sm:text-base">{{ $store['heroSubtitle'] }}</p>
             @endif
 
-            <div class="mt-8 rounded-2xl border border-white/10 bg-stone-900/80 p-4 shadow-2xl backdrop-blur">
+            <div class="mt-6 rounded-2xl border border-white/10 bg-stone-900/80 p-3 shadow-2xl backdrop-blur sm:mt-8 sm:p-4">
                 <label class="relative block">
                     <x-lucide-search class="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/40" />
                     <input wire:model.live.debounce.300ms="q" placeholder="Buscar producto, marca, modelo, SKU..."
@@ -96,7 +96,7 @@
                 </label>
 
                 <div class="mt-3 flex flex-wrap gap-3">
-                    <div class="relative min-w-48 flex-1">
+                    <div class="relative min-w-40 flex-1">
                         <select wire:model.live="sort" class="h-11 w-full appearance-none rounded-xl border border-white/10 bg-white/5 px-4 text-xs font-bold uppercase tracking-wider text-white outline-none [&>option]:text-stone-900">
                             @foreach (\App\Livewire\Store::SORTS as $k => $label)
                                 <option value="{{ $k }}">{{ $label }}</option>
@@ -150,7 +150,7 @@
     </section>
 
     {{-- ===================== Catálogo ===================== --}}
-    <main class="relative z-10 mx-auto max-w-7xl px-4 py-8">
+    <main class="relative z-10 mx-auto max-w-7xl px-3 py-6 sm:px-4 sm:py-8">
         <div class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-stone-500">
             Mostrando {{ $shown->count() }} de {{ $filtered->count() }} {{ $filtered->count() === 1 ? 'pieza' : 'piezas' }}
             <x-lucide-loader-circle wire:loading class="size-3.5 animate-spin" />

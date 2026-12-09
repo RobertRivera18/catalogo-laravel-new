@@ -8,7 +8,7 @@
     @endif
 </div>
 @if ($p->discount > 0 && ! $p->hasVariants())
-    <span class="absolute right-3 top-3 grid h-12 w-12 place-items-center rounded-full bg-red-600 text-center text-[10px] font-black leading-none text-white shadow-lg">
+    <span class="absolute right-3 {{ $gallery ? 'top-3' : 'bottom-3' }} grid h-12 w-12 place-items-center rounded-full bg-red-600 text-center text-[10px] font-black leading-none text-white shadow-lg">
         <span>OFF<br>-{{ $p->discount }}%</span>
     </span>
 @endif

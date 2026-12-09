@@ -26,9 +26,9 @@ class Store extends Component
     ];
 
     public const GRID = [
-        'compact' => 'grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5',
-        'grid' => 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4',
-        'large' => 'grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto',
+        'compact' => 'grid-cols-2 min-[420px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-2.5',
+        'grid' => 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4',
+        'large' => 'grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-3xl mx-auto',
         'list' => 'grid-cols-1 lg:grid-cols-2 gap-3',
     ];
 

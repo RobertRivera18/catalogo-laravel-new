@@ -69,6 +69,8 @@ y `npm run build`. Las imágenes subidas se guardan en `public/uploads/` (no nec
 - `app/Livewire/Cart.php`: bolsa y envío del pedido por WhatsApp
 - `app/Livewire/Reviews.php`: reseñas públicas con fotos
 - `app/Livewire/Admin/*`: panel de administración
+- `routes/web.php`: rutas de la tienda pública
+- `routes/admin.php`: rutas del panel (se registran en `bootstrap/app.php` con el prefijo `/admin`)
 - `resources/views/components/store/*`: tarjeta, precio, extras (popup, sorteo, botones flotantes)
 - `resources/js/app.js`: datos de Alpine (cuenta regresiva, popup, contador de la bolsa)
 - `app/Support/helpers.php`: `store()`, `money()`, `wa_link()`, `img_url()`

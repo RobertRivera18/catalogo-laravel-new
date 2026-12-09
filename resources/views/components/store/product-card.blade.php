@@ -32,18 +32,18 @@
             @endif
             <x-store.badges :p="$p" />
         </div>
-        <div @class(['flex flex-1 flex-col', 'p-2.5' => $compact, 'p-4' => ! $compact])>
+        <div @class(['flex flex-1 flex-col', 'p-2 sm:p-2.5' => $compact, 'p-3 sm:p-4' => ! $compact])>
             <div class="truncate text-[10px] font-bold uppercase tracking-widest text-stone-500">{{ $meta }}</div>
-            <h3 @class(['mt-1 line-clamp-2 font-extrabold uppercase', 'text-xs' => $compact, 'text-sm' => ! $compact])>{{ $p->name }}</h3>
+            <h3 @class(['mt-1 line-clamp-2 font-extrabold uppercase', 'text-[11px] sm:text-xs' => $compact, 'text-xs sm:text-sm' => ! $compact])>{{ $p->name }}</h3>
             @if ($p->notes && ! $compact)
                 <div class="mt-1 text-[11px] italic text-stone-500">{{ $p->notes }}</div>
             @endif
             <div class="mt-1 text-[10px] text-stone-500">SKU: {{ $p->sku }}</div>
             <div class="mt-auto pt-3">
-                <div class="mb-2 flex items-end justify-between gap-2">
+                <div class="mb-2 flex flex-wrap items-end justify-between gap-x-2 gap-y-0.5">
                     <x-store.stock :p="$p" />
                     @unless ($p->hasVariants())
-                        <x-store.price :p="$p" />
+                        <x-store.price :p="$p" :small="$compact" />
                     @endunless
                 </div>
                 <x-store.add-area :p="$p" />
