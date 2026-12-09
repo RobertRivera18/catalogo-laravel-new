@@ -190,7 +190,7 @@
     </footer>
 
     {{-- ===================== Detalle del producto ===================== --}}
-    @if ($p = $this->opened)
+ @if ($p = $this->opened)
         @php($imgs = array_map('img_url', $p->images ?: ['']))
         <div wire:key="modal-{{ $p->id }}" x-data="{ i: 0, n: {{ count($imgs) }} }" x-init="document.body.style.overflow = 'hidden'"
              x-on:keydown.escape.window="document.body.style.overflow = ''; $wire.close()"
@@ -200,10 +200,10 @@
                 <button @click="document.body.style.overflow = ''; $wire.close()" class="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white text-stone-900 shadow-lg" aria-label="Cerrar"><x-lucide-x class="size-[18px]" /></button>
                 <div class="grid md:grid-cols-2">
                     <div>
-                        <div class="relative aspect-square bg-stone-100 dark:bg-stone-800">
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-stone-100 sm:aspect-square dark:bg-stone-800">
                             @foreach ($imgs as $k => $src)
                                 @if ($src)
-                                    <img x-show="i === {{ $k }}" src="{{ $src }}" alt="{{ $p->name }}" class="h-full w-full object-cover" @if ($k) x-cloak @endif>
+                                    <img x-show="i === {{ $k }}" src="{{ $src }}" alt="{{ $p->name }}" class="h-full w-full object-contain p-2 sm:p-3" @if ($k) x-cloak @endif>
                                 @endif
                             @endforeach
                             <x-store.badges :p="$p" :gallery="false" />
@@ -215,8 +215,8 @@
                         @if (count($imgs) > 1)
                             <div class="no-scrollbar flex gap-2 overflow-x-auto p-3">
                                 @foreach ($imgs as $k => $src)
-                                    <button @click="i = {{ $k }}" :class="i === {{ $k }} ? 'border-brand' : 'border-transparent opacity-70'" class="h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2">
-                                        <img src="{{ $src }}" alt="" class="h-full w-full object-cover">
+                                    <button @click="i = {{ $k }}" :class="i === {{ $k }} ? 'border-brand' : 'border-transparent opacity-70'" class="aspect-square h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-stone-100 dark:bg-stone-800">
+                                        <img src="{{ $src }}" alt="" class="h-full w-full object-contain p-0.5">
                                     </button>
                                 @endforeach
                             </div>
